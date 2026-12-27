@@ -841,22 +841,14 @@ function initChatDisplaySwitcher() {
     // Always add our options
     addCustomStyleOptions();
 
-    // Restore saved selections
-    const savedTheme = localStorage.getItem("savedTheme");
-    const savedChatStyle = localStorage.getItem("savedChatStyle");
-    if (savedTheme) themeSelect.value = savedTheme;
-    if (savedChatStyle) chatDisplaySelect.value = savedChatStyle;
+    // SillyTavern saves the chat style itself, but it restores the dropdown
+    // before our options exist, so styles 3-7 have to be selected again here.
+    const savedChatStyle = SillyTavern.getContext().powerUserSettings?.chat_display;
+    if (savedChatStyle !== undefined) chatDisplaySelect.value = String(savedChatStyle);
 
     // Events
-    themeSelect.addEventListener("change", function() {
-        localStorage.setItem("savedTheme", themeSelect.value);
-        applyChatDisplayStyle();
-    });
-
-    chatDisplaySelect.addEventListener("change", function() {
-        localStorage.setItem("savedChatStyle", chatDisplaySelect.value);
-        applyChatDisplayStyle();
-    });
+    themeSelect.addEventListener("change", applyChatDisplayStyle);
+    chatDisplaySelect.addEventListener("change", applyChatDisplayStyle);
 
     applyChatDisplayStyle();
 }

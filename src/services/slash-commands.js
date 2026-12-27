@@ -23,24 +23,10 @@ export function initializeSlashCommands() {
                 return t`Chat display selector not found.`;
             }
 
+            // The change event lets SillyTavern save the style, and the chat
+            // display switcher apply it, the same way the dropdown does.
             chatDisplaySelect.value = styleValue;
-
-            document.body.classList.remove(
-                'flatchat',
-                'bubblechat',
-                'documentstyle',
-                'echostyle',
-                'whisperstyle',
-                'hushstyle',
-                'ripplestyle',
-                'tidestyle',
-            );
-
-            document.body.classList.add(styleName);
-
-            window.updateAvatars?.();
-
-            localStorage.setItem('savedChatStyle', styleValue);
+            chatDisplaySelect.dispatchEvent(new Event('change', { bubbles: true }));
 
             return t`Chat style switched to ${styleName}`;
         } catch (error) {
