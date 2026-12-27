@@ -736,14 +736,20 @@ body.bubblechat .qvink_memory_display {
 /* --- Char Switch 角色切換 --- */
 
 #rightNavHolder {
-    @media screen and (max-width: 1000px) {
-        margin-left: 5px;
+    #unimportantYes {
+        transition: all 0.5s ease;
     }
 
-    #unimportantYes {
-        height: calc(var(--mainFontSize) * 1.45);
-        width: calc(var(--mainFontSize) * 1.45);
-        transition: all 0.5s ease;
+    /* Only the avatar needs a fixed box. The regular icon would overflow it. */
+    &:has(> .stcs--char) {
+        @media screen and (max-width: 1000px) {
+            margin-left: 5px;
+        }
+
+        #unimportantYes {
+            height: calc(var(--mainFontSize) * 1.45);
+            width: calc(var(--mainFontSize) * 1.45);
+        }
     }
 }
 body.stcs--nonDiscord .stcs--ctxBlocker > .stcs--ctxMenu {
