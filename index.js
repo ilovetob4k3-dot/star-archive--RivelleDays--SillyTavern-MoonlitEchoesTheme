@@ -843,12 +843,17 @@ function initChatDisplaySwitcher() {
 
     // SillyTavern saves the chat style itself, but it restores the dropdown
     // before our options exist, so styles 3-7 have to be selected again here.
-    const savedChatStyle = SillyTavern.getContext().powerUserSettings?.chat_display;
+    const { powerUserSettings, eventSource, eventTypes } = SillyTavern.getContext();
+    const savedChatStyle = powerUserSettings?.chat_display;
     if (savedChatStyle !== undefined) chatDisplaySelect.value = String(savedChatStyle);
 
     // Events
     themeSelect.addEventListener("change", applyChatDisplayStyle);
     chatDisplaySelect.addEventListener("change", applyChatDisplayStyle);
+
+    // The /theme command switches themes without a change event. Older
+    // SillyTavern versions do not have this event.
+    if (eventTypes?.THEME_UPDATED) eventSource.on(eventTypes.THEME_UPDATED, applyChatDisplayStyle);
 
     applyChatDisplayStyle();
 }
