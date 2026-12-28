@@ -22,7 +22,7 @@ import {
     configurePresetManager,
     createPresetManagerUI,
     initPresetManager,
-    applyActivePreset,
+    applySavedSettings,
     loadPreset,
     applyPresetToSettings,
     syncMoonlitPresetsWithThemeList,
@@ -63,6 +63,7 @@ export function initExtensionUI() {
         themeCustomSettings,
         applyThemeSetting,
         applyAllThemeSettings,
+        updateCheckboxStyles: () => updateAllCheckboxStyles(getExtensionSettings().enabled),
         updateSettingsUI,
         updateColorPickerUI,
         updateSelectUI,
@@ -87,8 +88,8 @@ export function initExtensionUI() {
         // Initialize preset manager
         initPresetManager();
 
-        // Apply active preset
-        applyActivePreset();
+        // Apply the saved settings
+        applySavedSettings();
 
         // Add creator information
         addThemeCreatorInfo();

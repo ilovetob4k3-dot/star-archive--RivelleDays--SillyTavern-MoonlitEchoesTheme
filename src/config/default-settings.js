@@ -47,11 +47,6 @@ export function ensureSettingsStructure(settings) {
         });
     }
 
-    if (!settings.activePreset || !settings.presets[settings.activePreset]) {
-        const firstPreset = Object.keys(settings.presets)[0] || "Moonlit Echoes - by Rivelle";
-        settings.activePreset = firstPreset;
-    }
-
     if (settings.presets["Moonlit Echoes"]) {
         if (!settings.presets["Moonlit Echoes - by Rivelle"]) {
             settings.presets["Moonlit Echoes - by Rivelle"] = settings.presets["Moonlit Echoes"];

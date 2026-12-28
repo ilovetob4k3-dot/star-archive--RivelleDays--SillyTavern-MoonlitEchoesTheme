@@ -14,6 +14,7 @@ let managerConfig = {
     themeCustomSettings: defaultThemeCustomSettings,
     applyThemeSetting: noop,
     applyAllThemeSettings: noop,
+    updateCheckboxStyles: noop,
     updateSettingsUI: noop,
     updateColorPickerUI: noop,
     updateSelectUI: noop,
@@ -28,6 +29,7 @@ export function configurePresetManager(options = {}) {
         themeCustomSettings: options.themeCustomSettings || managerConfig.themeCustomSettings,
         applyThemeSetting: options.applyThemeSetting || managerConfig.applyThemeSetting,
         applyAllThemeSettings: options.applyAllThemeSettings || managerConfig.applyAllThemeSettings,
+        updateCheckboxStyles: options.updateCheckboxStyles || managerConfig.updateCheckboxStyles,
         updateSettingsUI: options.updateSettingsUI || managerConfig.updateSettingsUI,
         updateColorPickerUI: options.updateColorPickerUI || managerConfig.updateColorPickerUI,
         updateSelectUI: options.updateSelectUI || managerConfig.updateSelectUI,
@@ -360,32 +362,50 @@ export function loadPreset(presetName) {
     toastr.success(managerConfig.t`Preset "${presetName}" loaded successfully`);
 }
 
-export function applyActivePreset() {
+/**
+ * Apply the saved settings at startup.
+ * They already hold the active preset plus any changes made since, so the
+ * preset is not loaded again, which would undo those changes. Only when the
+ * active preset no longer exists is another one loaded in its place.
+ */
+export function applySavedSettings() {
     const { settings } = getContextAndSettings();
     if (!settings) return;
 
-    if (!settings.activePreset || !settings.presets[settings.activePreset]) {
-        const firstPreset = Object.keys(settings.presets || {})[0] || 'Default';
-        settings.activePreset = firstPreset;
+    if (settings.presets?.[settings.activePreset]) {
+        applySettings(settings);
+        return;
     }
 
+    settings.activePreset = Object.keys(settings.presets || {})[0] || 'Default';
     applyPresetToSettings(settings.activePreset);
 }
 
 export function applyPresetToSettings(presetName) {
-    const { context, settings } = getContextAndSettings();
+    const { settings } = getContextAndSettings();
     if (!settings) return;
 
     const preset = settings.presets?.[presetName];
     if (!preset) return;
 
     managerConfig.themeCustomSettings.forEach(({ varId, default: defaultValue }) => {
-        const value = preset[varId] !== undefined ? preset[varId] : defaultValue;
-        settings[varId] = value;
-        managerConfig.applyThemeSetting(varId, value);
+        settings[varId] = preset[varId] !== undefined ? preset[varId] : defaultValue;
+    });
+
+    applySettings(settings);
+}
+
+/**
+ * Bring the page and the settings panel in line with the current settings.
+ * @param {Object} settings - Current extension settings.
+ */
+function applySettings(settings) {
+    managerConfig.themeCustomSettings.forEach(({ varId }) => {
+        managerConfig.applyThemeSetting(varId, settings[varId]);
     });
 
     managerConfig.applyAllThemeSettings();
+    managerConfig.updateCheckboxStyles();
     managerConfig.updateSettingsUI();
 
     setTimeout(() => {

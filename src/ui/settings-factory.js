@@ -657,6 +657,7 @@ export function updateSettingsUI() {
                 updateSelectUI(varId, value);
                 break;
             case 'text':
+            case 'textarea':
                 updateTextInputUI(varId, value);
                 break;
             case 'checkbox':
