@@ -22,6 +22,19 @@ body {
 /* CUSTOM STYLES 自定義樣式
 - - - - - - - - - - - - - - - - - */
 
+/*
+ * The parts between the CHAT-ONLY markers are all that is loaded when
+ * "Style the chat only" is on. See src/core/chat-only.js.
+ */
+
+/* CHAT-ONLY START */
+:root {
+    --customMesPadding: 1em;
+    --customRippleAvatarRatio: 1.5;
+    --custom-echo-avatar: calc(var(--custom-ChatAvatar, 40px) + 8px);
+}
+/* CHAT-ONLY END */
+
 /* --- Custom Colors 自定義顏色 --- */
 
 :root {
@@ -29,8 +42,6 @@ body {
     --customThemeMenuColor: var(--SmartThemeChatTintColor);
     --active: var(--customThemeColor);
     --SmartThemeCheckboxTickColor: var(--SmartThemeBlurTintColor);
-    --customMesPadding: 1em;
-    --customRippleAvatarRatio: 1.5;
 
     /* Secondary Colors 次要顏色 */
     --fullred: rgb(229, 57, 53);
@@ -48,7 +59,6 @@ body {
     /* !!! Important: Do Not Modify 不要修改 !!! */
     --topBarBlockSize: calc(var(--topBarIconSize) + var(--topBarBlockPadding) - 1px);
     --bottomInputAreaHeight: 115px;
-    --custom-echo-avatar: calc(var(--custom-ChatAvatar, 40px) + 8px);
 }
 @media screen and (max-width: 1000px) {
     :root {
@@ -108,11 +118,13 @@ input[type='checkbox'] {
     box-shadow: none !important;
 }
 
+/* CHAT-ONLY START */
 /* Background Effect 背景模糊 */
 #bg1, #bg_custom {
     opacity: var(--customCSS-bg-opacity , 1);
     filter: blur(calc(var(--customCSS-bg-blur) * 1px)) !important;
 }
+/* CHAT-ONLY END */
 
 /* Hyperlinks 超連結 */
 a {
@@ -824,22 +836,6 @@ body.movingUI ::-webkit-scrollbar-thumb:vertical {
         margin: 0 !important;
     }
 
-    &::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background: var(--sheldBackgroundColor);
-        backdrop-filter: blur(calc(var(--sheldBlurStrength) * 1px));
-        z-index: -1 !important;
-
-        @media screen and (max-width: 1000px) {
-            backdrop-filter: blur(calc(var(--mobileSheldBlurStrength) * 1px));
-        }
-    }
-
     @media screen and (max-width: 1000px) {
         padding-bottom: 0;
 
@@ -851,6 +847,24 @@ body.movingUI ::-webkit-scrollbar-thumb:vertical {
             resize: none !important;
             box-sizing: border-box;
         }
+    }
+}
+
+/* CHAT-ONLY START */
+/* Chat field background */
+#sheld::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--sheldBackgroundColor);
+    backdrop-filter: blur(calc(var(--sheldBlurStrength) * 1px));
+    z-index: -1 !important;
+
+    @media screen and (max-width: 1000px) {
+        backdrop-filter: blur(calc(var(--mobileSheldBlurStrength) * 1px));
     }
 }
 
@@ -2300,6 +2314,8 @@ body.ripplestyle {
     }
 }
 
+/* CHAT-ONLY END */
+
 /* --- Chat Input 聊天訊息輸入 --- */
 
 /* Chat Input Box 聊天輸入框 */
@@ -3545,6 +3561,7 @@ body:not(.charListGrid).big-avatars {
 /* CHAT MESSAGES FIXED 聊天訊息修正
 - - - - - - - - - - - - - - - - - */
 
+/* CHAT-ONLY START */
 /* 訊息邊框修正 */
 body.flatchat,
 body.bubblechat {
@@ -3627,6 +3644,8 @@ body.whisperstyle #chat {
     }
 }
 
+/* CHAT-ONLY END */
+
 /* 行動裝置選單高度更正 */
 @media screen and (max-width: 1000px) {
     #right-nav-panel,
@@ -3651,6 +3670,7 @@ body.whisperstyle #chat {
     }
 }
 
+/* CHAT-ONLY START */
 /* 滑動訊息左側按鈕修正 */
 .swipes-counter {
     margin-right: 10px;
@@ -3789,6 +3809,8 @@ body.hushstyle {
     display: none !important;
 }
 
+/* CHAT-ONLY END */
+
 /* 標題間距修正 */
 @media screen and (max-width: 1000px) {
     #Backgrounds h3.margin0.flex2[data-i18n="Background Image"],
@@ -3829,6 +3851,7 @@ body.hushstyle {
 /* 自定義聊天區塊設置
 - - - - - - - - - - - - - - - - - */
 
+/* CHAT-ONLY START */
 #chat .mes[is_user="false"] .name_text {
     font-size: var(--charNameFontSize, 0.95rem) !important;
 }
@@ -3842,6 +3865,47 @@ body.hushstyle {
     font-size: var(--messageTextFontSize, var(--mainFontSize)) !important;
     margin-top: var(--mesParagraphSpacingTop, 0.5em) !important;
     margin-bottom: var(--mesParagraphSpacingBottom, 0.5em) !important;
+}
+/* CHAT-ONLY END */
+
+/* Checkbox rows */
+.checkbox-container {
+    margin: 10px 0;
+}
+
+.checkbox-container > div {
+    display: flex;
+    align-items: center;
+    padding: 2px 0;
+}
+
+.checkbox-container label {
+    flex-grow: 1;
+    cursor: pointer;
+    user-select: none;
+    margin-right: 10px;
+}
+
+.checkbox-container input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    margin-left: auto;
+    margin-right: unset;
+    accent-color: var(--customThemeColor, var(--SmartThemeBodyColor));
+}
+
+.checkbox-container small {
+    margin-top: 4px;
+    padding-left: 0;
+    opacity: 0.7;
+    line-height: 1.4;
+}
+
+/* Improved dropdown menu */
+select.widthNatural.flex1.margin0 {
+    min-width: 185.5px !important;
+    max-width: 480px !important;
 }
 
 #ReverseProxyWarningMessage {

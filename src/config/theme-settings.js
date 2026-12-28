@@ -28,6 +28,7 @@ export const tabMappings = {
 /**
  * Theme settings configuration
  * Reorganized into more logical categories
+ * "layout": true marks settings that "Style the chat only" switches off
  */
 export const themeCustomSettings = [
     // - - - - - - - - - - - - - - - - - - -
@@ -237,6 +238,7 @@ export const themeCustomSettings = [
     {
         "type": "checkbox",
         "varId": "enableThemeColorization",
+        "layout": true,
         "displayText": t`Apply Theme Colors to More UI Elements`,
         "default": false,
         "category": "theme-extras",
@@ -281,6 +283,7 @@ export const themeCustomSettings = [
     {
     "type": "checkbox",
     "varId": "disableTopMenuAnimation",
+    "layout": true,
     "displayText": t`Disable Top Menu Animations`,
     "default": false,
     "category": "theme-extras",
@@ -299,6 +302,7 @@ export const themeCustomSettings = [
     {
     "type": "checkbox",
     "varId": "forceFixedMenuHeight",
+    "layout": true,
     "displayText": t`Lock AI Response & Character Menu Height`,
     "default": true,
     "category": "theme-extras",
@@ -318,6 +322,7 @@ export const themeCustomSettings = [
     {
         "type": "checkbox",
         "varId": "newMenuMaxHeight",
+        "layout": true,
         "displayText": t`Dynamically Adjust Menu Max Height`,
         "default": false,
         "category": "theme-extras",
@@ -348,6 +353,7 @@ export const themeCustomSettings = [
     {
         "type": "checkbox",
         "varId": "disableAllBorderRadius",
+        "layout": true,
         "displayText": t`Disable All Border Radius`,
         "default": false,
         "category": "theme-extras",
@@ -390,6 +396,7 @@ export const themeCustomSettings = [
     {
         "type": "checkbox",
         "varId": "expandEntryInputWidth",
+        "layout": true,
         "displayText": t`Expand Entry Input Width`,
         "default": true,
         "category": "theme-extras",
@@ -408,6 +415,7 @@ export const themeCustomSettings = [
     {
         "type": "checkbox",
         "varId": "compactWorldsLorebooksTopBar",
+        "layout": true,
         "displayText": t`Compact Worlds/Lorebooks Top Bar`,
         "default": true,
         "category": "theme-extras",
@@ -824,6 +832,7 @@ export const themeCustomSettings = [
     {
         "type": "checkbox",
         "varId": "enableMobile-hidden_scrollbar",
+        "layout": true,
         "displayText": t`Enable Mobile Hidden Scrollbar`,
         "default": true,
         "category": "mobile-global-settings",
@@ -851,6 +860,7 @@ export const themeCustomSettings = [
     {
         "type": "checkbox",
         "varId": "enableMobile-send_form",
+        "layout": true,
         "displayText": t`Enable New Mobile Input Field`,
         "default": true,
         "category": "mobile-global-settings",
@@ -966,6 +976,7 @@ export const themeCustomSettings = [
     {
         "type": "checkbox",
         "varId": "increaseMobileInputSpacing",
+        "layout": true,
         "displayText": t`Increase Chat Input Field Spacing on Mobile`,
         "default": false,
         "category": "mobile-global-settings",
@@ -981,6 +992,7 @@ export const themeCustomSettings = [
     {
         "type": "checkbox",
         "varId": "increaseDesktopInputSpacing",
+        "layout": true,
         "displayText": t`Increase Chat Input Field Spacing on Desktop & Tablet`,
         "default": false,
         "category": "mobile-global-settings",
@@ -998,6 +1010,7 @@ export const themeCustomSettings = [
     {
         "type": "checkbox",
         "varId": "fixTabletMenuLayout",
+        "layout": true,
         "displayText": t`Fix Tablet Menu Layout`,
         "default": false,
         "category": "mobile-global-settings",
@@ -1040,6 +1053,7 @@ export const themeCustomSettings = [
     {
         "type": "checkbox",
         "varId": "moveQRsBelowInputMobile",
+        "layout": true,
         "displayText": t`Move QRs Bar Below Input on Mobile`,
         "default": true,
         "category": "mobile-detailed-settings",
@@ -1073,6 +1087,7 @@ export const themeCustomSettings = [
     {
         "type": "checkbox",
         "varId": "enableMobile-horizontal_hotswap",
+        "layout": true,
         "displayText": t`Enable Horizontal HotSwap Scroll on Mobile`,
         "default": false,
         "category": "mobile-detailed-settings",

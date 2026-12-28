@@ -38,6 +38,7 @@ import {
     addModernCompactStyles,
 } from './src/ui/settings-factory.js';
 import { applyAllThemeSettings as applyAllThemeSettingsCore } from './src/core/theme-applier.js';
+import { extractChatStyles, isSkippedInChatOnly } from './src/core/chat-only.js';
 import { initAvatarInjector, initFormSheldHeightMonitor } from './src/core/observers.js';
 import { addThemeButtonsHint } from './src/services/hints.js';
 import { integrateWithThemeSelector } from './src/services/theme-selector.js';
@@ -422,14 +423,18 @@ export function toggleCss(shouldLoad) {
         // Determine base URL path
         const baseUrl = getBaseUrl();
 
-        // Load theme style
-        if (!existingLinkStyle) {
+        // Load theme style, or only its chat styles
+        const { chatOnly } = getExtensionSettings(SillyTavern.getContext());
+        const styleTag = chatOnly ? 'STYLE' : 'LINK';
+        if (existingLinkStyle?.tagName !== styleTag) {
             const cssUrl = baseUrl + '/style.css';
-            const linkStyle = document.createElement('link');
-            linkStyle.id = 'MoonlitEchosTheme-style';
-            linkStyle.rel = 'stylesheet';
-            linkStyle.href = cssUrl;
-            document.head.append(linkStyle);
+            const themeStyle = chatOnly ? createChatStyle(cssUrl) : createStyleLink(cssUrl);
+            themeStyle.id = 'MoonlitEchosTheme-style';
+            if (existingLinkStyle) {
+                existingLinkStyle.replaceWith(themeStyle);
+            } else {
+                document.head.append(themeStyle);
+            }
         }
 
         // Load extension style
@@ -461,6 +466,25 @@ export function toggleCss(shouldLoad) {
     }
 }
 
+function createStyleLink(cssUrl) {
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = cssUrl;
+    return link;
+}
+
+function createChatStyle(cssUrl) {
+    const style = document.createElement('style');
+    fetch(cssUrl)
+        .then(response => {
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            return response.text();
+        })
+        .then(cssText => { style.textContent = extractChatStyles(cssText); })
+        .catch(error => console.error('[Moonlit Echoes] Could not load the chat styles:', error));
+    return style;
+}
+
 /**
  * Clear all CSS styles added by checkboxes
  */
@@ -489,7 +513,7 @@ function updateAllCheckboxStyles(extensionEnabled) {
     themeCustomSettings.forEach(setting => {
         if (setting.type === 'checkbox' && (setting.cssBlock || setting.cssFile)) {
             const varId = setting.varId;
-            const enabled = settings[varId] === true;
+            const enabled = settings[varId] === true && !isSkippedInChatOnly(setting, settings);
             const styleElement = document.getElementById(`css-block-${varId}`);
 
             if (styleElement) {
@@ -607,6 +631,28 @@ function renderExtensionSettings() {
 
     enabledCheckboxLabel.append(enabledCheckbox, enabledCheckboxText);
     inlineDrawerContent.append(enabledCheckboxLabel);
+
+    // Style the chat only. Kept out of the presets, so switching presets does not reset it.
+    const chatOnlyLabel = document.createElement('label');
+    chatOnlyLabel.classList.add('checkbox_label');
+    chatOnlyLabel.htmlFor = `${settingsKey}-chat-only`;
+
+    const chatOnlyCheckbox = document.createElement('input');
+    chatOnlyCheckbox.id = `${settingsKey}-chat-only`;
+    chatOnlyCheckbox.type = 'checkbox';
+    chatOnlyCheckbox.checked = settings.chatOnly === true;
+
+    chatOnlyCheckbox.addEventListener('change', () => {
+        settings.chatOnly = chatOnlyCheckbox.checked;
+        toggleCss(settings.enabled);
+        saveExtensionSettings(context);
+    });
+
+    const chatOnlyText = document.createElement('span');
+    chatOnlyText.textContent = t`Style the chat only (standard menus and message box)`;
+
+    chatOnlyLabel.append(chatOnlyCheckbox, chatOnlyText);
+    inlineDrawerContent.append(chatOnlyLabel);
 
     // Toggle using original avatar images instead of thumbnails
     const originalAvatarLabel = document.createElement('label');

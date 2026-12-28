@@ -376,24 +376,24 @@ function addCollapsibleSectionStyles() {
         opacity: 1;
     }
 
-    .checkbox-container {
+    .moonlit-checkbox-container {
         margin: 10px 0;
     }
 
-    .checkbox-container > div {
+    .moonlit-checkbox-container > div {
         display: flex;
         align-items: center;
         padding: 2px 0;
     }
 
-    .checkbox-container label {
+    .moonlit-checkbox-container label {
         flex-grow: 1;
         cursor: pointer;
         user-select: none;
         margin-right: 10px;
     }
 
-    .checkbox-container input[type="checkbox"] {
+    .moonlit-checkbox-container input[type="checkbox"] {
         width: 18px;
         height: 18px;
         cursor: pointer;
@@ -402,7 +402,7 @@ function addCollapsibleSectionStyles() {
         accent-color: var(--customThemeColor, var(--SmartThemeBodyColor));
     }
 
-    .checkbox-container small {
+    .moonlit-checkbox-container small {
         margin-top: 4px;
         padding-left: 0;
         opacity: 0.7;

@@ -49,12 +49,6 @@
     max-width: 480px;
 }
 
-/* Improved dropdown menu */
-select.widthNatural.flex1.margin0 {
-    min-width: 185.5px !important;
-    max-width: 480px !important;
-}
-
 /* Setting item uniform width limit */
 .theme-setting-container {
     margin: 8px 0;

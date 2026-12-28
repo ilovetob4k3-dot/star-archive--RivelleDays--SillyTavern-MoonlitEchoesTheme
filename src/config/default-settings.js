@@ -7,6 +7,7 @@ import { themeCustomSettings } from './theme-settings.js';
 function generateDefaultSettings() {
     const settings = {
         enabled: true,
+        chatOnly: false,
         useOriginalAvatarImages: false,
         presets: {
             "Moonlit Echoes - by Rivelle": {}

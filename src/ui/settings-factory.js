@@ -1,6 +1,7 @@
 import { t } from '../../../../../i18n.js';
 import { EXTENSION_FOLDER_PATH } from '../config/theme-info.js';
 import { themeCustomSettings } from '../config/theme-settings.js';
+import { isSkippedInChatOnly } from '../core/chat-only.js';
 import { getSettings as getExtensionSettings, saveSettings as saveExtensionSettings } from '../services/settings-service.js';
 import { rgbaToHex, getAlphaFromRgba } from '../utils/color.js';
 
@@ -542,7 +543,7 @@ function createCheckbox(container, setting, settings) {
     const { varId, default: defaultValue, displayText, cssBlock, cssFile, description } = setting;
 
     const checkboxContainer = document.createElement('div');
-    checkboxContainer.classList.add('checkbox-container');
+    checkboxContainer.classList.add('moonlit-checkbox-container');
     checkboxContainer.style.display = 'flex';
     checkboxContainer.style.flexDirection = 'column';
     checkboxContainer.style.marginTop = '8px';
@@ -571,7 +572,7 @@ function createCheckbox(container, setting, settings) {
     }
 
     function updateInlineCssBlock(enabled) {
-        if (!settings.enabled) {
+        if (!settings.enabled || isSkippedInChatOnly(setting, settings)) {
             styleElement.textContent = '';
             return;
         }
